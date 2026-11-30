@@ -48,7 +48,6 @@ This document outlines the technologies, cloud services, and DevOps tools used t
 ## 🐳 Containerisation
 
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-Multi-stage Docker builds; Amazon ECR for capstone image storage. Docker Hub was used in the earlier deployment.
 
 ## 🔄 Version Control
 
