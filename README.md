@@ -1,4 +1,4 @@
-# 🎓 Dnyanarambh – Student Induction Management Platform
+# 🎓 Dnyanarambh – DPGU's Induction Management Portal
 
 > A full-stack, cloud-enabled student induction management platform developed for the 15-day induction program at DPGU – School of Management & Research (SMR).
 
@@ -22,24 +22,23 @@ Every academic year, DPGU welcomes first-year students through its 15-day induct
 This project digitalizes the induction workflow through a centralized platform, enabling staff to manage program activities and students to access relevant schedules and information.
 
 ## 🌍 Real-World Usage
+This application was successfully deployed and used during DPGU SMR's actual student induction program.
 
-Dnyanarambh was successfully deployed and used during DPGU SMR's actual student induction program in August 2026. Approximately 80–90 students were registered on the first day of use.
+🌐 **Live Demo :** [Click here to view the live application](https://dnyanarambh.pages.dev/)
 
-The application was subsequently extended into a Cloud & DevOps capstone project, demonstrating the transition from full-stack development to automated cloud infrastructure and application delivery.
+**Demo Credentials :**
+* **Staff Login :** Username: `staff@dpgu.ac.in` | Password: `staff2026`
+* **Student Login :** Username: `student@dpgu.ac.in` | Password: `9123456789`
 
-**Previous web deployment:** [dnyanarambh.pages.dev](https://dnyanarambh.pages.dev/) — current availability is not verified.
-
-## ✨ Key Features
-
-- Year-wise administration and multi-year reusability.
-- Role-based staff and student authentication.
-- Student registration and email onboarding.
-- Interactive 15-day induction timeline.
-- Event, venue and schedule management with validations.
-- Program-wise, day-wise and category-wise filtering and search.
-- Student data export in CSV format.
-- Responsive user interface and Progressive Web App (PWA) support.
-- Containerized application and automated cloud deployment.
+## ✨ Features
+- 🏢 Year-wise Administration.
+- 👨‍🎓 Student Registration.
+- 🔐 Secure Authentication.
+- 📅 Interactive 15-Day Timeline.
+- 📍 Venue & Schedule Management.
+- 🔄 Multi-Year Reusability.
+- ☁ Production Cloud Deployment.
+- 📱 Fully Responsive.
 
 ## 📚 Project Documentation
 
