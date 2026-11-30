@@ -1,45 +1,76 @@
-# 🚧 Challenges Solved :
+# 🚧 Dnyanarambh --- Challenges & Lessons Learned
 
-✅ MongoDB Atlas IP Whitelisting.
+This document highlights the technical challenges encountered during the development, institutional deployment, and Cloud & DevOps implementation of Dnyanarambh.
 
-✅ Docker Image Optimization.
+## Challenges Solved
 
-✅ Environment Variable Management.
+### Application Development & Containerization
 
-✅ AWS Secrets Manager Integration.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------
+  Challenge                                        Solution
+  ------------------------------------------------ -----------------------------------------------------------------------------------------------------
+  MongoDB Atlas connectivity and IP whitelisting   Configured database network access and verified application connectivity.
 
-✅ IAM Role Configuration.
+  Docker image optimization                        Used a multi-stage Docker build to package the frontend and backend into a single deployable image.
 
-✅ Docker Networking.
+  Docker networking and CORS                       Configured allowed origins and corrected frontend API URL handling.
 
-✅ EC2 Security Groups.
+  Environment variable management                  Managed runtime configuration separately from application code.
 
-✅ Elastic IP Configuration.
+  Email delivery                                   Corrected SMTP sender configuration and verified email functionality.
+  ------------------------------------------------------------------------------------------------------------------------------------------------------
 
-✅ Production Deployment.
+### AWS Cloud Infrastructure & Security
 
-✅ Linux Server Troubleshooting.
+  -------------------------------------------------------------------------------------------------------------------------------------------------
+  Challenge                           Solution
+  ----------------------------------- -------------------------------------------------------------------------------------------------------------
+  EC2 networking and public access    Configured VPC, subnets, routing, security groups and, in the initial deployment, an Elastic IP.
 
+  IAM roles and permissions           Configured ECS task and execution roles and deployment permissions.
 
+  Secret management                   Integrated AWS Secrets Manager for sensitive application configuration.
 
-# 📚 Lessons Learned :
+  Terraform provisioning              Resolved resource naming and dependency issues while provisioning ECS, EC2 Auto Scaling and load balancing.
 
-✔ Building production-ready Docker images.
+  ECS service availability            Verified task scheduling, ALB target health and application health checks.
 
-✔ Deploying applications on AWS EC2.
+  Temporary infrastructure shutdown   Scaled ECS tasks and EC2 capacity down and restored them when needed.
+  -------------------------------------------------------------------------------------------------------------------------------------------------
 
-✔ Secure secret management using AWS Secrets Manager.
+### CI/CD & Operational Troubleshooting
 
-✔ MongoDB Atlas configuration.
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Challenge                           Solution
+  ----------------------------------- --------------------------------------------------------------------------------------------------------------------------------------------
+  Production deployment control       Used development (`master`) and production (`main`) branches with merge-based deployment.
 
-✔ Linux server administration.
+  Secure GitLab authentication        Configured OIDC federation to obtain temporary AWS credentials.
 
-✔ IAM Roles & Policies.
+  Pipeline failures                   Debugged workflow rules and deployment commands and verified successful pipeline execution.
 
-✔ Cloud networking.
+  ECS task definition revisions       Preserved CI/CD-managed deployments using Terraform lifecycle configuration and updated runtime configuration through a new task revision.
 
-✔ Debugging deployment issues.
+  CloudWatch logging                  Configured the `awslogs` driver and a dedicated log group.
 
-✔ Docker container lifecycle management.
+  Windows Git Bash path conversion    Disabled automatic path conversion when passing CloudWatch log group names to AWS CLI.
 
-✔ Real-world software deployment.
+  Infrastructure teardown             Identified non-empty ECR repositories as a deletion blocker and established a cleanup procedure. Final cleanup has not been confirmed.
+  --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## 📚 Lessons Learned
+
+-   Building optimized Docker images and managing container lifecycles.
+-   Deploying and operating applications using Amazon EC2, ECS and ECR.
+-   Provisioning repeatable cloud infrastructure with Terraform.
+-   Automating production deployments using GitLab CI/CD.
+-   Applying IAM, OIDC and secure secret management practices.
+-   Designing cloud networks, security groups and load-balanced services.
+-   Troubleshooting Linux, application connectivity, pipeline failures and deployment issues.
+-   Using CloudWatch logs and health checks for operational verification.
+-   Managing infrastructure costs through capacity control and planned resource cleanup.
+-   Supporting a real-world institutional application from development to deployment.
+
+------------------------------------------------------------------------
+
+[Back to README](README.md) · [Architecture](Architecture.md) · [Future Goals](Future%20Goals.md)
