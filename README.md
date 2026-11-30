@@ -25,7 +25,7 @@ This project digitalizes the induction workflow through a centralized platform, 
 
 Dnyanarambh was successfully deployed and used during DPGU SMR's actual student induction program in August 2026. Approximately 80–90 students were registered on the first day of use.
 
-The application was subsequently extended into a Cloud & DevOps capstone project to demonstrate automated infrastructure provisioning, containerized deployment, continuous delivery and cloud monitoring.
+The application was subsequently extended into a Cloud & DevOps capstone project, demonstrating the transition from full-stack development to automated cloud infrastructure and application delivery.
 
 **Previous web deployment:** [dnyanarambh.pages.dev](https://dnyanarambh.pages.dev/) — current availability is not verified.
 
@@ -41,105 +41,18 @@ The application was subsequently extended into a Cloud & DevOps capstone project
 - Responsive user interface and Progressive Web App (PWA) support.
 - Containerized application and automated cloud deployment.
 
-## 🛠️ Technology Stack
+## 📚 Project Documentation
 
-| Layer | Technologies |
+Explore the detailed technical implementation and engineering journey through the following documents:
+
+| Document | Description |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS |
-| Backend | Node.js, Express.js |
-| Database | MongoDB Atlas, Mongoose |
-| Authentication | JWT, bcryptjs |
-| Email | Nodemailer, Brevo SMTP |
-| Containerization | Docker, multi-stage builds |
-| Infrastructure as Code | Terraform |
-| Version Control & CI/CD | Git, GitHub, GitLab CI/CD |
-| Cloud Infrastructure | AWS VPC, EC2, ECS, ECR, ALB, Auto Scaling, EBS |
-| Security | AWS IAM, Secrets Manager, Security Groups, GitLab OIDC |
-| Monitoring | Amazon CloudWatch |
-
-[**View Detailed Technology Stack →**](Tech-Stack.md)
-
-## 🏗️ Cloud Architecture
-
-The capstone deployment uses Amazon ECS with EC2-backed capacity. A multi-stage Docker build packages the frontend and backend into a single deployable container. Express serves the application and API, while MongoDB Atlas provides persistent database storage.
-
-```mermaid
-flowchart TD
-    U[Users] --> ALB[Application Load Balancer]
-    subgraph VPC[AWS VPC - Public Subnets]
-        ALB --> ECS[Amazon ECS Service]
-        ECS --> APP[Dnyanarambh Docker Container]
-        ASG[EC2 Auto Scaling Group] --> EC2[EC2 Container Instance]
-        EC2 -. Hosts .-> APP
-    end
-    APP --> DB[(MongoDB Atlas)]
-    APP --> MAIL[Brevo SMTP]
-    ECR[Amazon ECR] --> APP
-    SM[AWS Secrets Manager] -. Runtime configuration .-> APP
-    APP --> CW[Amazon CloudWatch Logs]
-    GL[GitLab CI/CD] --> ECR
-    GL --> ECS
-    IAM[AWS IAM / OIDC] -. Authentication .-> GL
-```
-
-### Infrastructure Highlights
-
-- Custom VPC with public subnets across two Availability Zones, routing and Internet Gateway.
-- Application Load Balancer forwarding HTTP traffic to the application on port 3000.
-- ECS cluster, task definitions and service using EC2 capacity.
-- EC2 Auto Scaling Group configured with minimum 1, desired 1 and maximum 2 instances during normal operation.
-- Amazon ECR for container image storage and versioning.
-- Terraform-managed infrastructure with reusable configuration.
-
-## ⚙️ DevOps & CI/CD Implementation
-
-The project implements a GitLab CI/CD pipeline for automated production deployments using commit-based Docker image tags.
-
-```mermaid
-flowchart LR
-    A[Development - master] --> B[Merge Request]
-    B --> C[Production - main]
-    C --> D[Build Docker Image]
-    D --> E[Push to Amazon ECR]
-    E --> F[Register ECS Task Revision]
-    F --> G[Update ECS Service]
-    G --> H[Verify Service Stability]
-```
-
-- `master` is used for development and `main` for production deployments.
-- Production deployment is triggered by changes to the protected `main` branch.
-- GitLab OIDC enables AWS role authentication without storing long-lived AWS access keys in the pipeline.
-- Terraform provisions infrastructure, while GitLab CI/CD manages application releases and ECS task revisions.
-- ECS service stability and application health are verified after deployment.
-
-## 🔐 Cloud Security & Networking
-
-- AWS IAM roles and scoped deployment permissions.
-- AWS Secrets Manager for sensitive application configuration.
-- GitLab OIDC-based temporary AWS credentials.
-- Security Groups controlling load balancer and application traffic.
-- JWT-based authentication, password hashing and role-based application access.
-- Network isolation through a dedicated VPC and controlled traffic routing.
-
-**Scope:** The capstone deployment used HTTP on the Application Load Balancer; HTTPS/TLS termination was not implemented in that deployment.
-
-## 📊 Monitoring & Reliability
-
-- Amazon CloudWatch Logs for centralized ECS application logs.
-- Application Load Balancer target health checks.
-- Backend health endpoint (`/api/health`) for service and database connectivity checks.
-- ECS service monitoring and deployment stability verification.
-- EC2 Auto Scaling Group for managing container host capacity.
-
-The demonstrated configuration ran one application task on one EC2 instance. Multi-instance high availability and formal load testing were outside the verified deployment scope.
-
-## 🚀 Deployment Journey
-
-| Stage | Deployment Approach |
-| --- | --- |
-| Initial AWS deployment | Dockerized application on Amazon EC2 |
-| Alternative web deployment | Cloudflare Pages frontend, Render backend and MongoDB Atlas |
-| Cloud & DevOps capstone | Terraform, GitLab CI/CD, Amazon ECR, ECS on EC2, ALB and CloudWatch |
+| [Technology Stack](Tech-Stack.md) | Programming languages, frameworks, cloud services and DevOps tools. |
+| [System Architecture](Architecture.md) | Application and AWS infrastructure architecture with Mermaid diagrams. |
+| [AWS Deployment](AWS%20Deployment.md) | Terraform provisioning, cloud security, monitoring and deployment lifecycle. |
+| [CI/CD Flow](CI-CD%20Flow.md) | GitLab pipeline, branching strategy and automated ECS deployments. |
+| [Challenges & Lessons Learned](Challanges.md) | Technical challenges, solutions and practical engineering experience. |
+| [Future Goals](Future%20Goals.md) | Completed milestones and roadmap for future improvements. |
 
 ## 📌 Project Status
 
