@@ -1,4 +1,3 @@
-
 resource "aws_lb" "app" {
   name               = "dnyanarambh-alb"
   internal           = false
