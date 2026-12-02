@@ -50,6 +50,8 @@ Explore the detailed technical implementation and engineering journey through th
 | [System Architecture](Architecture.md) | Application and AWS infrastructure architecture with Mermaid diagrams. |
 | [AWS Deployment](AWS%20Deployment.md) | Terraform provisioning, cloud security, monitoring and deployment lifecycle. |
 | [CI/CD Flow](CI-CD%20Flow.md) | GitLab pipeline, branching strategy and automated ECS deployments. |
+| [Networking](Networking.md) | VPC design, subnet routing, security groups, load balancing and connectivity verification. |
+| [Cloud Security](Cloud-Security.md) | IAM, OIDC, secrets management, application authentication and security limitations. |
 | [Challenges & Lessons Learned](Challanges.md) | Technical challenges, solutions and practical engineering experience. |
 | [Future Goals](Future%20Goals.md) | Completed milestones and roadmap for future improvements. |
 
@@ -63,8 +65,11 @@ Explore the detailed technical implementation and engineering journey through th
 ## 🔒 Source Code Availability
 
 The application source code remains private due to its institutional purpose. This public repository documents the project's architecture, technology stack, deployment strategy and engineering decisions.
-
 No production credentials, student records, Terraform state files or sensitive configuration values are intended for publication.
+
+For source code access, technical evaluation or contribution, please contact the author.
+
+Access may be granted upon request and approval.
 
 ## 👨‍💻 Author
 
