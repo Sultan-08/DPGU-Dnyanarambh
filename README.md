@@ -47,13 +47,13 @@ Explore the detailed technical implementation and engineering journey through th
 | Document | Description |
 | --- | --- |
 | [Technology Stack](Tech-Stack.md) | Programming languages, frameworks, cloud services and DevOps tools. |
-| [System Architecture](Architecture.md) | Application and AWS infrastructure architecture with Mermaid diagrams. |
-| [AWS Deployment](AWS%20Deployment.md) | Terraform provisioning, cloud security, monitoring and deployment lifecycle. |
-| [CI/CD Flow](CI-CD%20Flow.md) | GitLab pipeline, branching strategy and automated ECS deployments. |
-| [Networking](Networking.md) | VPC design, subnet routing, security groups, load balancing and connectivity verification. |
-| [Cloud Security](Cloud-Security.md) | IAM, OIDC, secrets management, application authentication and security limitations. |
-| [Challenges & Lessons Learned](Challanges.md) | Technical challenges, solutions and practical engineering experience. |
-| [Future Goals](Future%20Goals.md) | Completed milestones and roadmap for future improvements. |
+| [System Architecture](docs/Architecture.md) | Application and AWS infrastructure architecture with Mermaid diagrams. |
+| [AWS Deployment](docs/AWS%20Deployment.md) | Terraform provisioning, cloud security, monitoring and deployment lifecycle. |
+| [CI/CD Flow](docs/CI-CD%20Flow.md) | GitLab pipeline, branching strategy and automated ECS deployments. |
+| [Networking](docs/Networking.md) | VPC design, subnet routing, security groups, load balancing and connectivity verification. |
+| [Cloud Security](docs/Cloud-Security.md) | IAM, OIDC, secrets management, application authentication and security limitations. |
+| [Challenges & Lessons Learned](docs/Challanges.md) | Technical challenges, solutions and practical engineering experience. |
+| [Future Goals](docs/Future%20Goals.md) | Completed milestones and roadmap for future improvements. |
 
 ## 📌 Project Status
 
